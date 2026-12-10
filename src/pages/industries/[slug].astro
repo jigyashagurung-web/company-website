@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import Contact from '@/components/sections/Contact.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { industries, type Industry } from '@/data/industries';
+import { services } from '@/data/services';
+import { breadcrumbSchema } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+
+interface Props { industry: Industry }
+const { industry } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Industries', path: '/#industries' },
+  { name: industry.title, path: `/industries/${industry.slug}` },
+];
+const isConstruction = industry.slug === 'construction';
+---
+
+<BaseLayout title={industry.metaTitle} description={industry.metaDescription} schema={[breadcrumbSchema(crumbs, base)]}>
+  <PageHero eyebrow={`Industry · ${industry.number}`} title={`${industry.title} software`} intro={industry.intro} crumbs={crumbs}>
+    <div><a class="btn btn--primary" href="#contact">Talk to our team <Icon name="arrow" size={16} /></a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="ind__head">
+        <span class="eyebrow">What we build</span>
+        <h2 class="h2">Solutions for {industry.title.toLowerCase()}</h2>
+        {isConstruction && (
+          <p class="lead">
+            We are also building our own construction SaaS product, the
+            <a class="ind__link" href="/products/cip">Construction Intelligence Platform (CIP)</a>.
+          </p>
+        )}
+      </div>
+      <ul class="ind__list">
+        {industry.solutions.map((s) => (
+          <li class="reveal"><span class="ind__tick"><Icon name="check" size={18} strokeWidth={2.4} /></span>{s}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="h2 ind__h2">How we can help</h2>
+      <div class="grid-auto" style="--min: 260px">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  .ind__head { display: flex; flex-direction: column; gap: 20px; }
+  .ind__link { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .ind__list { border-bottom: 1px solid var(--line-strong); }
+  .ind__list li { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line-strong); font-size: 18px; font-weight: 500; color: var(--navy); }
+  .ind__tick { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+  .ind__h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 32px; }
+</style>

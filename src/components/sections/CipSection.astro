@@ -1,0 +1,57 @@
+---
+import CipVisual from '../visuals/CipVisual.astro';
+
+interface Props {
+  /** Show the "learn more" link (hidden on the CIP page itself) */
+  showMore?: boolean;
+  headingLevel?: 'h1' | 'h2';
+}
+const { showMore = true, headingLevel: Heading = 'h2' } = Astro.props;
+
+const features = [
+  { title: 'Site progress from mobile', text: 'Daily entries by site engineers, synced to the office.' },
+  { title: 'BOQ-linked activities', text: 'Every task tied to its bill-of-quantities item.' },
+  { title: 'Change-request register', text: 'Scope, schedule and cost impact on record.' },
+  { title: 'Deviation alerts', text: 'Early warnings when work drifts from plan.' },
+];
+---
+
+<section id="cip" class="section section--dark" aria-labelledby="cip-title">
+  <div class="container split cip">
+    <div class="cip__copy">
+      <span class="eyebrow eyebrow--light">03 — Upcoming product</span>
+      <span class="mono cip__status"><span class="pulse"></span>IN DEVELOPMENT</span>
+      <Heading id="cip-title" class="h2 cip__title">Construction Intelligence Platform</Heading>
+      <p class="cip__lead">
+        CIP is our first SaaS product: one place for construction companies to plan projects, record site progress,
+        control scope changes and spot problems before they become expensive.
+      </p>
+      <ul class="cip__features">
+        {features.map((f) => (
+          <li><strong>{f.title}</strong><span>{f.text}</span></li>
+        ))}
+      </ul>
+      <div class="cip__actions">
+        <a class="btn btn--accent" href="/#contact">Request early access</a>
+        {showMore
+          ? <a class="btn btn--outline-light" href="/products/cip">Learn more about CIP</a>
+          : <a class="btn btn--outline-light" href="/#contact">Partner with us</a>}
+      </div>
+    </div>
+    <CipVisual />
+  </div>
+</section>
+
+<style>
+  .cip { align-items: center; }
+  .cip__copy { display: flex; flex-direction: column; gap: 26px; }
+  .cip__status { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--accent); border: 1px solid rgba(240,169,59,.45); padding: 7px 12px; border-radius: 999px; }
+  .cip__status .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .cip__title { color: #fff; }
+  .cip__lead { font-size: 18px; line-height: 1.7; color: var(--on-dark); }
+  .cip__features { display: grid; gap: 22px 28px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); padding-top: 8px; }
+  .cip__features li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 16px; }
+  .cip__features strong { font-size: 16px; }
+  .cip__features span { font-size: 15px; line-height: 1.55; color: var(--on-dark-muted); }
+  .cip__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+</style>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Contact from '@/components/sections/Contact.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { services, type Service } from '@/data/services';
+import { industries } from '@/data/industries';
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/#services' },
+  { name: service.title, path: `/services/${service.slug}` },
+];
+const others = services.filter((s) => s.slug !== service.slug);
+---
+
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  schema={[serviceSchema(service, base), breadcrumbSchema(crumbs, base)]}
+>
+  <PageHero eyebrow={`Service · ${service.number}`} title={service.title} intro={service.intro} crumbs={crumbs}>
+    <div><a class="btn btn--primary" href="#contact">Discuss your project <Icon name="arrow" size={16} /></a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="h2 detail__h2">What we deliver</h2>
+      <div class="grid-auto" style="--min: 260px">
+        {service.offerings.map((o) => (
+          <div class="card reveal">
+            <span class="detail__icon"><Icon name="check" size={20} strokeWidth={2.2} /></span>
+            <h3>{o.title}</h3>
+            <p class="body">{o.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="h2 detail__h2">Industries we serve</h2>
+      <ul class="detail__chips">
+        {industries.map((i) => <li><a href={`/industries/${i.slug}`}>{i.title}</a></li>)}
+      </ul>
+      <h2 class="h2 detail__h2 detail__h2--spaced">Other services</h2>
+      <div class="grid-auto" style="--min: 260px">
+        {others.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <CtaBand />
+    </div>
+  </section>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  .detail__h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 32px; }
+  .detail__h2--spaced { margin-top: 72px; }
+  .detail__icon { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+  .detail__chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .detail__chips a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; font-weight: 600; color: var(--navy); transition: border-color .2s, background-color .2s, color .2s; }
+  .detail__chips a:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+</style>

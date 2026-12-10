@@ -1,0 +1,30 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import { industries } from '@/data/industries';
+---
+
+<section id="industries" class="section section--alt" aria-labelledby="industries-title">
+  <div class="container">
+    <SectionHeader
+      eyebrow="Industries we build for"
+      title="Industry software for the businesses that build Nepal."
+      aside="We pair software engineering with real domain knowledge, so the systems we build fit how each industry actually works."
+    />
+    <div class="grid-auto" style="--min: 320px">
+      {industries.map((ind) => (
+        <a class="card reveal industry" href={`/industries/${ind.slug}`}>
+          <span class="mono industry__num">{ind.number}</span>
+          <h3>{ind.title}</h3>
+          <p class="body">{ind.summary}</p>
+          <span class="industry__more">Learn more <Icon name="arrow" size={15} /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .industry__num { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .industry__more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--navy); }
+</style>

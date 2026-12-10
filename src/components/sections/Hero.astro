@@ -1,0 +1,39 @@
+---
+import HeroVisual from '../visuals/HeroVisual.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="hero grid-bg" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="mono hero__badge rise"><span></span>IT COMPANY IN NEPAL · SOFTWARE &amp; IT SOLUTIONS</p>
+      <h1 id="hero-title" class="hero__title rise rise-2">
+        We engineer software that businesses <span class="hero__mark">run on.</span>
+      </h1>
+      <p class="hero__lead rise rise-3">
+        Custom software development, web and mobile apps and IT outsourcing for businesses in Nepal and worldwide —
+        engineered by a team that plans carefully, ships reliably and stays accountable after launch.
+      </p>
+      <div class="hero__actions rise rise-3">
+        <a class="btn btn--primary" href="/#contact">Discuss your project <Icon name="arrow" size={16} /></a>
+        <a class="btn btn--ghost" href="/#services">Explore services</a>
+      </div>
+    </div>
+    <div class="rise rise-3">
+      <HeroVisual />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero__grid { padding-block: clamp(64px, 9vw, 104px); display: grid; gap: 56px; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); }
+  .hero__copy { display: flex; flex-direction: column; gap: 28px; }
+  .hero__badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--navy); background: #fff; border: 1px solid var(--line-strong); padding: 8px 14px; border-radius: 999px; }
+  .hero__badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .hero__title { position: relative; z-index: 0; font-size: clamp(40px, 5.6vw, 74px); line-height: 1.02; font-weight: 700; }
+  .hero__mark { position: relative; white-space: nowrap; }
+  .hero__mark::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px; background: var(--accent); opacity: .55; z-index: -1; }
+  .hero__lead { font-size: 19px; line-height: 1.6; color: var(--text); max-width: 560px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

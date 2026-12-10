@@ -1,0 +1,119 @@
+---
+/** Illustration of CIP: a building's live progress by floor, a deviation alert and the site app. Figures are illustrative. */
+import Icon from '../ui/Icon.astro';
+
+const floors = [
+  { name: 'Level 5', state: 'planned' },
+  { name: 'Level 4', state: 'planned' },
+  { name: 'Level 3', state: 'progress', pct: 62 },
+  { name: 'Level 2', state: 'done' },
+  { name: 'Level 1', state: 'done' },
+  { name: 'Ground', state: 'done' },
+] as const;
+---
+
+<figure class="cv">
+  <div class="cv__panel" aria-hidden="true">
+    <div class="cv__top">
+      <div class="cv__title"><span class="cv__badge">CIP</span>Live building progress</div>
+      <span class="mono cv__sync"><span class="pulse"></span>SYNCED FROM SITE</span>
+    </div>
+    <div class="cv__body">
+      <div class="cv__building">
+        <svg class="cv__crane" width="150" height="92" viewBox="0 0 150 92">
+          <path d="M20 92V6M20 6h126M20 6l-16 14M20 14l14-8M34 6l-14 8M48 6l-14 8M62 6l-14 8M76 6l-14 8M90 6l-14 8M104 6l-14 8M118 6l-14 8M132 6l-14 8M146 6l-14 8" stroke="var(--accent)" stroke-width="2" fill="none" stroke-linejoin="round"></path>
+          <path d="M132 6v34" stroke="#c9d4e3" stroke-width="1.5"></path>
+          <rect x="124" y="40" width="16" height="10" fill="#c9d4e3"></rect>
+          <path d="M14 20h12v6H14z" fill="var(--accent)"></path>
+        </svg>
+        <div class="cv__floors">
+          {floors.map((f) => (
+            <div class:list={['floor', `floor--${f.state}`]}>
+              {f.state === 'progress' && <span class="floor__fill" style={`width:${f.pct}%`}></span>}
+              <span class="mono floor__name">{f.name.toUpperCase()}</span>
+              <span class="mono floor__state">
+                {f.state === 'done' ? '100% ✓' : f.state === 'planned' ? 'PLANNED' : `${f.pct}% · IN PROGRESS`}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div class="cv__ground"></div>
+      </div>
+      <dl class="cv__kpis">
+        <div><dt class="mono">OVERALL</dt><dd class="big">58%</dd></div>
+        <div><dt class="mono">BOQ ITEMS</dt><dd>142 / 246</dd></div>
+        <div><dt class="mono">OPEN CRs</dt><dd class="accent">3</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="cv__alert" aria-hidden="true">
+    <span class="cv__alert-icon"><Icon name="alert" size={18} /></span>
+    <div><strong>Deviation alert · Level 3</strong><span>Electrical conduits running 9 days behind plan.</span></div>
+  </div>
+
+  <div class="cv__phone hide-mobile" aria-hidden="true">
+    <div class="cv__screen">
+      <div class="cv__row"><strong>Daily site entry</strong><span class="mono">TODAY</span></div>
+      <div class="cv__photo"><Icon name="camera" size={22} /></div>
+      <div><span class="mono cv__boq">BOQ 2.14</span><p>RCC slab, Level 3</p></div>
+      <div class="cv__track"><i style="width:62%"></i></div>
+      <span class="cv__submit">Submit progress</span>
+    </div>
+  </div>
+
+  <figcaption class="sr-only">
+    Illustration of the Construction Intelligence Platform showing building progress by floor, a schedule deviation alert and the mobile site-entry app.
+  </figcaption>
+</figure>
+
+<style>
+  .cv { position: relative; margin: 0; padding-bottom: 40px; }
+  .cv__panel { background: var(--navy-panel); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 26px 26px 0; box-shadow: 0 50px 90px -40px rgba(0,0,0,.7); }
+  .cv__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .cv__title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: #fff; }
+  .cv__badge { background: var(--accent); color: var(--navy); font-family: var(--font-head); font-weight: 700; font-size: 13px; padding: 5px 8px; border-radius: 6px; }
+  .cv__sync { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: var(--success); }
+  .cv__sync .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+  .cv__body { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 18px; align-items: end; }
+  .cv__crane { margin-left: 46%; }
+  .cv__floors { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px dashed rgba(255,255,255,.25); border-bottom: none; border-radius: 6px 6px 0 0; }
+  .floor { position: relative; height: 46px; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 0 14px; overflow: hidden; }
+  .floor > .mono { position: relative; font-size: 10px; }
+  .floor__name { font-size: 11px !important; font-weight: 700; }
+  .floor--planned { border: 1.5px dashed rgba(255,255,255,.3); color: var(--on-dark-muted); }
+  .floor--planned .floor__state { color: #6f84a3; }
+  .floor--progress { border: 1.5px solid var(--accent); }
+  .floor--progress .floor__name { color: #fff; }
+  .floor--progress .floor__state { color: #fff; font-weight: 700; }
+  .floor__fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .floor--done { background: #fff; color: var(--navy); }
+  .cv__ground { height: 10px; background: #6f84a3; margin: 0 -10px; }
+  .cv__kpis { margin: 0; padding-bottom: 10px; display: flex; flex-direction: column; gap: 14px; }
+  .cv__kpis dt { font-size: 10px; color: var(--on-dark-muted); }
+  .cv__kpis dd { margin: 2px 0 0; font-family: var(--font-head); font-size: 22px; font-weight: 700; color: #fff; }
+  .cv__kpis dd.big { font-size: 34px; line-height: 1; }
+  .cv__kpis dd.accent { color: var(--accent); }
+
+  .cv__alert { position: absolute; top: 66px; right: -14px; width: 236px; background: #fff; border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 24px 48px -20px rgba(0,0,0,.6); }
+  .cv__alert-icon { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--warning-bg); color: var(--warning); display: inline-flex; align-items: center; justify-content: center; }
+  .cv__alert strong { display: block; font-size: 13px; color: var(--navy); }
+  .cv__alert span { font-size: 12px; line-height: 1.45; color: var(--text); }
+
+  .cv__phone { position: absolute; left: -44px; bottom: 0; width: 188px; background: var(--navy-deep); border: 1px solid rgba(255,255,255,.18); border-radius: 24px; padding: 7px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
+  .cv__screen { background: #fff; border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column; gap: 9px; color: var(--navy); }
+  .cv__row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .cv__row .mono { font-size: 9px; color: var(--muted); }
+  .cv__photo { height: 54px; border-radius: 8px; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .cv__boq { font-size: 9px; color: var(--muted); }
+  .cv__screen p { font-size: 12px; font-weight: 600; }
+  .cv__track { height: 6px; background: #eef2f6; border-radius: 3px; }
+  .cv__track i { display: block; height: 6px; background: var(--navy); border-radius: 3px; }
+  .cv__submit { background: var(--navy); color: #fff; font-size: 11px; font-weight: 600; text-align: center; padding: 8px; border-radius: 8px; }
+
+  @media (max-width: 900px) {
+    .cv__alert { position: relative; top: auto; right: auto; width: auto; margin-top: 16px; }
+    .cv { padding-bottom: 0; }
+  }
+  @media (max-width: 480px) { .cv__body { grid-template-columns: 1fr; } .cv__kpis { flex-direction: row; justify-content: space-between; } }
+</style>

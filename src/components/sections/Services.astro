@@ -1,0 +1,20 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import ServiceCard from '../ServiceCard.astro';
+import CtaBand from '../CtaBand.astro';
+import { services } from '@/data/services';
+---
+
+<section id="services" class="section section--alt" aria-labelledby="services-title">
+  <div class="container">
+    <SectionHeader
+      eyebrow="02 — Our services"
+      title="From first idea to stable, supported software."
+      aside="Engage us for a single project, an ongoing team or a complete digital rollout."
+    />
+    <div class="grid-auto" style="--min: 260px">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
+    <CtaBand />
+  </div>
+</section>

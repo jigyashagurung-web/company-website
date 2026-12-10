@@ -1,0 +1,113 @@
+---
+/** Decorative illustration: a web dashboard, a mobile app and a code snippet. */
+const bars = [34, 48, 42, 58, 54, 70, 66, 86];
+---
+
+<div class="hv" aria-hidden="true">
+  <div class="hv__browser">
+    <div class="hv__bar">
+      <div class="hv__dots"><span></span><span></span><span></span></div>
+      <span class="mono hv__url">app.yourbusiness.com/dashboard</span>
+    </div>
+    <div class="hv__app">
+      <div class="hv__side">
+        <div class="hv__brand"><span></span>Your app</div>
+        <span class="is-active">Dashboard</span><span>Projects</span><span>Customers</span><span>Invoices</span><span>Reports</span>
+      </div>
+      <div class="hv__main">
+        <div class="hv__head"><strong>Operations overview</strong><span class="mono">THIS MONTH</span></div>
+        <div class="hv__stats">
+          <div><span class="mono">ORDERS</span><i style="width:70%"></i></div>
+          <div><span class="mono">USERS</span><i style="width:52%"></i></div>
+          <div><span class="mono">UPTIME</span><i class="accent" style="width:88%"></i></div>
+        </div>
+        <div class="hv__chart">
+          {bars.map((h, i) => <i style={`height:${h}%`} class={i === bars.length - 1 ? 'accent' : i > 4 ? 'dark' : i > 2 ? 'mid' : ''}></i>)}
+        </div>
+        <div class="hv__rows">
+          <div><span class="av"></span><span class="ln"></span><span class="mono chip chip--ok">PAID</span></div>
+          <div><span class="av"></span><span class="ln"></span><span class="mono chip chip--due">DUE</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hv__phone hide-mobile">
+    <div class="hv__screen">
+      <span class="notch"></span>
+      <strong>Today’s tasks</strong>
+      <div class="task done"><span></span><i></i></div>
+      <div class="task done"><span></span><i></i></div>
+      <div class="task"><span></span><i></i></div>
+      <div class="task"><span></span><i></i></div>
+      <div class="mini"><i style="height:40%"></i><i class="dark" style="height:65%"></i><i style="height:50%"></i><i class="accent" style="height:85%"></i></div>
+      <span class="sync">Sync data</span>
+    </div>
+  </div>
+
+  <pre class="hv__code mono hide-mobile"><span class="k">const</span> app = <span class="f">build</span>({'{'}
+  web: <span class="b">true</span>, mobile: <span class="b">true</span>,
+  cloud: <span class="s">'scalable'</span>
+{'}'});
+<span class="f">deploy</span>(app); <span class="c">// live ✓</span></pre>
+</div>
+
+<style>
+  .hv { position: relative; padding-bottom: 36px; }
+  .hv__browser { margin-right: 64px; background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .hv__bar { height: 40px; background: #f3f6fa; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 14px; }
+  .hv__dots { display: flex; gap: 6px; }
+  .hv__dots span { width: 9px; height: 9px; border-radius: 50%; background: #c4cedb; }
+  .hv__url { flex: 1; font-size: 11px; color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hv__app { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
+  .hv__side { background: var(--navy); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--on-dark-muted); }
+  .hv__side > span { padding: 7px 9px; border-radius: 6px; }
+  .hv__side .is-active { background: rgba(255,255,255,.1); color: #fff; }
+  .hv__brand { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #fff; font-weight: 600; }
+  .hv__brand span { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); }
+  .hv__main { padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .hv__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .hv__head strong { font-family: var(--font-head); font-size: 17px; color: var(--navy); }
+  .hv__head span { font-size: 10px; color: var(--muted); }
+  .hv__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .hv__stats div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .hv__stats span { font-size: 9px; color: var(--muted); }
+  .hv__stats i { display: block; height: 8px; background: var(--navy); border-radius: 3px; margin-top: 8px; }
+  .hv__stats i.accent { background: var(--accent); }
+  .hv__chart { height: 120px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid var(--line); }
+  .hv__chart i { flex: 1; background: var(--line-strong); border-radius: 3px 3px 0 0; }
+  .hv__chart i.mid { background: #a9b6c8; }
+  .hv__chart i.dark { background: var(--navy); }
+  .hv__chart i.accent { background: var(--accent); }
+  .hv__rows { display: flex; flex-direction: column; gap: 8px; }
+  .hv__rows div { display: flex; align-items: center; gap: 10px; }
+  .av { width: 24px; height: 24px; border-radius: 50%; background: var(--line); }
+  .ln { flex: 1; height: 7px; background: var(--line); border-radius: 3px; }
+  .chip { font-size: 9px; color: var(--navy); padding: 3px 6px; border-radius: 4px; }
+  .chip--ok { background: var(--success); }
+  .chip--due { background: #fce3ba; }
+
+  .hv__phone { position: absolute; right: 0; top: 64px; width: 150px; background: var(--navy); border-radius: 26px; padding: 7px; box-shadow: 0 30px 60px -30px rgba(10,26,51,.6); }
+  .hv__screen { background: #fff; border-radius: 20px; padding: 18px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .notch { width: 40px; height: 4px; border-radius: 2px; background: var(--line-strong); align-self: center; }
+  .hv__screen strong { font-family: var(--font-head); font-size: 14px; color: var(--navy); }
+  .task { display: flex; align-items: center; gap: 8px; }
+  .task span { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #a9b6c8; }
+  .task.done span { background: var(--navy); border-color: var(--navy); }
+  .task i { flex: 1; height: 6px; background: var(--line); border-radius: 3px; }
+  .mini { height: 70px; border-radius: 10px; background: #f3f6fa; display: flex; align-items: flex-end; gap: 5px; padding: 8px; }
+  .mini i { flex: 1; background: #a9b6c8; border-radius: 2px; }
+  .mini i.dark { background: var(--navy); }
+  .mini i.accent { background: var(--accent); }
+  .sync { background: var(--navy); color: #fff; font-size: 11px; font-weight: 600; text-align: center; padding: 8px; border-radius: 8px; }
+
+  .hv__code { position: absolute; left: -36px; bottom: 0; margin: 0; background: var(--navy-deep); border-radius: 12px; padding: 16px 18px; font-size: 12px; line-height: 1.75; color: var(--on-dark); box-shadow: 0 24px 48px -24px rgba(10,26,51,.6); }
+  .hv__code .k { color: #7c9cff; }
+  .hv__code .f { color: var(--accent); }
+  .hv__code .b { color: var(--success); }
+  .hv__code .s { color: #fce3ba; }
+  .hv__code .c { color: #6f84a3; }
+
+  @media (max-width: 900px) { .hv__browser { margin-right: 0; } .hv { padding-bottom: 0; } }
+  @media (max-width: 480px) { .hv__app { grid-template-columns: 1fr; } .hv__side { display: none; } }
+</style>

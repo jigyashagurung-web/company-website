@@ -1,0 +1,47 @@
+---
+const pillars = [
+  { label: 'We build', title: 'Custom products', text: 'Software, web and mobile apps engineered around your workflows.' },
+  { label: 'We partner', title: 'IT outsourcing', text: 'Dedicated developers and teams that extend your own.' },
+  { label: 'We own', title: 'SaaS products', text: 'Our own platforms, starting with the Construction Intelligence Platform.' },
+];
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <div class="split">
+      <div class="about__head">
+        <span class="eyebrow">01 — About us</span>
+        <h2 id="about-title" class="h2">A Nepali engineering team, built for long-term partnerships.</h2>
+      </div>
+      <div class="about__text lead">
+        <p>
+          We are a software development and IT solutions company that designs, builds and implements digital systems for
+          businesses across industries. Some clients come to us with a product idea; others need a dependable outsourcing
+          partner to extend their own team.
+        </p>
+        <p>
+          Our focus is simple: understand how a business actually operates, then build software that fits — and keep it
+          running well. We are starting in Nepal and growing step by step toward international markets, while developing
+          SaaS products of our own.
+        </p>
+      </div>
+    </div>
+    <div class="pillars">
+      {pillars.map((p) => (
+        <div class="pillar reveal">
+          <span class="eyebrow">{p.label}</span>
+          <h3>{p.title}</h3>
+          <p class="body">{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__head { display: flex; flex-direction: column; gap: 24px; }
+  .about__text { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+  .pillars { margin-top: 64px; border-top: 1px solid var(--navy); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+  .pillar { padding: 28px 28px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .pillar h3 { font-size: 22px; }
+</style>

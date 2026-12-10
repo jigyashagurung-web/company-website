@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** Short text shown to the right of the title on wide screens */
+  aside?: string;
+  dark?: boolean;
+  /** Heading level — keep one h1 per page; sections use h2 */
+  as?: 'h1' | 'h2';
+}
+const { eyebrow, title, aside, dark = false, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class="section-header">
+  <div class="section-header__main">
+    <span class:list={['eyebrow', { 'eyebrow--light': dark }]}>{eyebrow}</span>
+    <Tag class="h2" style={dark ? 'color:#fff' : undefined}>{title}</Tag>
+  </div>
+  {aside && <p class="section-header__aside" style={dark ? 'color:var(--on-dark)' : undefined}>{aside}</p>}
+</div>
+
+<style>
+  .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
+  .section-header__main { display: flex; flex-direction: column; gap: 20px; max-width: 700px; }
+  .section-header__aside { font-size: 17px; line-height: 1.6; color: var(--text); max-width: 400px; }
+</style>

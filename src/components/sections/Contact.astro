@@ -1,0 +1,137 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site } from '@/config/site';
+import { services } from '@/data/services';
+
+const c = site.contact;
+const interests = [...services.map((s) => s.title), 'CIP — early access', 'Something else'];
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container split">
+    <div class="contact__info">
+      <span class="eyebrow">06 — Contact us</span>
+      <h2 id="contact-title" class="h2">Tell us what you’re building.</h2>
+      <p class="lead">
+        Share a few details and our team will get back to you to discuss scope, timeline and the best way to work together.
+      </p>
+      <dl class="contact__list">
+        <div><dt class="mono">EMAIL</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd></div>
+        <div><dt class="mono">PHONE</dt><dd><a href={`tel:${c.phoneHref}`}>{c.phone}</a></dd></div>
+        <div><dt class="mono">OFFICE</dt><dd>{c.street}, {c.city}, {c.countryName}</dd></div>
+      </dl>
+    </div>
+
+    <div class="contact__card">
+      <form class="contact__form" data-contact-form data-endpoint={site.contactForm.endpoint} data-email={c.email} novalidate>
+        <div class="contact__row">
+          <label>Full name<input name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>
+          <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Organisation" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="+977" /></label>
+        </div>
+        <label>I’m interested in
+          <select name="interest">
+            {interests.map((i) => <option>{i}</option>)}
+          </select>
+        </label>
+        <label>Project details
+          <textarea name="message" rows="5" placeholder="Briefly describe what you need, and any timeline or budget" required></textarea>
+        </label>
+        <!-- Spam trap: real visitors never see or fill this field -->
+        <input class="sr-only" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn--primary contact__submit" type="submit">Send enquiry</button>
+        <p class="contact__note" data-form-status role="status" aria-live="polite">We reply to every enquiry. Your details are never shared.</p>
+      </form>
+
+      <div class="contact__done" data-form-done hidden>
+        <span class="contact__check"><Icon name="check" size={26} strokeWidth={2.5} /></span>
+        <h3>Thank you — message received.</h3>
+        <p class="lead">Our team will review your enquiry and get back to you shortly.</p>
+        <button class="btn btn--ghost" type="button" data-form-reset>Send another enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__info { display: flex; flex-direction: column; gap: 24px; }
+  .contact__list { margin: 12px 0 0; border-top: 1px solid var(--line); }
+  .contact__list div { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .contact__list dt { font-size: 12px; color: var(--muted); }
+  .contact__list dd { margin: 0; font-weight: 600; color: var(--navy); text-align: right; }
+  .contact__card { border: 1px solid var(--line-strong); border-radius: 16px; padding: clamp(24px, 4vw, 36px); background: #fff; box-shadow: 0 30px 60px -45px rgba(10,26,51,.45); }
+  .contact__form { display: flex; flex-direction: column; gap: 18px; }
+  .contact__row { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+  .contact__form label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .contact__form input, .contact__form select, .contact__form textarea { height: 48px; padding: 0 14px; border: 1px solid #c4cedb; border-radius: 8px; font-weight: 400; color: var(--ink); background: #fff; }
+  .contact__form textarea { height: auto; padding: 12px 14px; resize: vertical; }
+  .contact__form input:focus, .contact__form select:focus, .contact__form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--navy); }
+  .contact__form [aria-invalid='true'] { border-color: #c2410c; }
+  .contact__submit { min-height: 54px; }
+  .contact__submit[disabled] { opacity: .7; cursor: wait; }
+  .contact__note { font-size: 13px; color: var(--muted); }
+  .contact__note.is-error { color: #b42318; }
+  .contact__done { min-height: 420px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; }
+  .contact__done[hidden] { display: none; }
+  .contact__check { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+  .contact__done h3 { font-size: 28px; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const done = document.querySelector<HTMLElement>('[data-form-done]');
+  const status = document.querySelector<HTMLElement>('[data-form-status]');
+  const reset = document.querySelector<HTMLButtonElement>('[data-form-reset]');
+
+  if (form && done && status) {
+    const defaultNote = status.textContent ?? '';
+    const showDone = (show: boolean) => { form.hidden = show; done.hidden = !show; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.classList.remove('is-error');
+      status.textContent = defaultNote;
+
+      // Simple validation
+      let valid = true;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((el) => {
+        const ok = el.value.trim() !== '' && (el.type !== 'email' || /.+@.+\..+/.test(el.value));
+        el.setAttribute('aria-invalid', String(!ok));
+        if (!ok) valid = false;
+      });
+      if (!valid) {
+        status.classList.add('is-error');
+        status.textContent = 'Please fill in your name, a valid email and your project details.';
+        return;
+      }
+
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // bot
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        // No form service configured yet: open the visitor's email app instead.
+        const body = [...data.entries()].filter(([k]) => k !== '_gotcha').map(([k, v]) => `${k}: ${v}`).join('\n');
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      button?.setAttribute('disabled', '');
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        showDone(true);
+      } catch {
+        status.classList.add('is-error');
+        status.textContent = `Sorry, something went wrong. Please email us at ${form.dataset.email}.`;
+      } finally {
+        button?.removeAttribute('disabled');
+      }
+    });
+
+    reset?.addEventListener('click', () => showDone(false));
+  }
+</script>

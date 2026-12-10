@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CipSection from '@/components/sections/CipSection.astro';
+import Contact from '@/components/sections/Contact.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const base = Astro.site ?? Astro.url;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: '/products/cip' },
+  { name: 'Construction Intelligence Platform', path: '/products/cip' },
+];
+
+const users = [
+  { title: 'Project managers', text: 'Plan projects, upload the BOQ and follow progress, cost and scope in one view.' },
+  { title: 'Site engineers', text: 'Log daily progress, photos and material receipts from a mobile app on site.' },
+  { title: 'Procurement & accounts', text: 'See what has been received and what is due against each BOQ item.' },
+  { title: 'Management', text: 'Get early warnings when schedule or budget start to drift from plan.' },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Construction Intelligence Platform (CIP)',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Construction management software',
+  operatingSystem: 'Web, Android, iOS',
+  description:
+    'Construction management SaaS for site progress tracking, BOQ-linked activities, change requests and deviation alerts. Currently in development.',
+  url: new URL('/products/cip', base).toString(),
+  publisher: { '@id': new URL('/#organization', base).toString() },
+  creator: { '@type': 'Organization', name: site.name },
+};
+---
+
+<BaseLayout
+  title="Construction Intelligence Platform (CIP) — Construction Management Software"
+  description="CIP is an upcoming construction management SaaS from Nepal: mobile site progress logging, BOQ-linked activities, change-request registers and deviation alerts."
+  schema={[productSchema, breadcrumbSchema(crumbs, base)]}
+>
+  <PageHero
+    eyebrow="Upcoming product"
+    title="Construction Intelligence Platform"
+    intro="Construction management software that connects site progress, BOQ items, change requests and budgets — so problems are visible before they become expensive."
+    crumbs={crumbs}
+  >
+    <div><a class="btn btn--primary" href="#contact">Request early access <Icon name="arrow" size={16} /></a></div>
+  </PageHero>
+
+  <CipSection showMore={false} />
+
+  <section class="section">
+    <div class="container">
+      <div class="cipu__head">
+        <span class="eyebrow">Who it’s for</span>
+        <h2 class="h2">Built for every team on a construction project.</h2>
+      </div>
+      <div class="grid-auto" style="--min: 260px">
+        {users.map((u) => (
+          <div class="card reveal">
+            <h3>{u.title}</h3>
+            <p class="body">{u.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  .cipu__head { display: flex; flex-direction: column; gap: 20px; margin-bottom: 48px; max-width: 720px; }
+</style>

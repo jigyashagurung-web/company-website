@@ -1,0 +1,29 @@
+---
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  button?: string;
+}
+const {
+  eyebrow = 'Not sure where to start?',
+  title = 'Tell us the problem. We’ll propose the right approach.',
+  button = 'Book a free consultation',
+} = Astro.props;
+---
+
+<a class="cta reveal" href="/#contact">
+  <div class="cta__text">
+    <span class="eyebrow">{eyebrow}</span>
+    <span class="cta__title">{title}</span>
+  </div>
+  <span class="btn btn--primary">{button} <Icon name="arrow" size={16} /></span>
+</a>
+
+<style>
+  .cta { margin-top: 20px; border: 1px dashed #a9b6c8; border-radius: var(--radius); padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; transition: border-color .25s, transform .25s; background: transparent; }
+  .cta:hover { border-color: var(--navy); transform: translateY(-2px); }
+  .cta__text { display: flex; flex-direction: column; gap: 8px; }
+  .cta__title { font-family: var(--font-head); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+</style>

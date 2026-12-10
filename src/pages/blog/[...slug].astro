@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getPublishedPosts, formatDate } from '@/lib/blog';
+import { articleSchema, breadcrumbSchema } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const base = Astro.site ?? Astro.url;
+const path = `/blog/${post.id}`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog' },
+  { name: post.data.title, path },
+];
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  noindex={post.data.draft}
+  schema={[articleSchema({ ...post.data, path }, base), breadcrumbSchema(crumbs, base)]}
+>
+  <PageHero eyebrow={formatDate(post.data.pubDate)} title={post.data.title} intro={post.data.description} crumbs={crumbs} />
+  <article class="section">
+    <div class="container prose">
+      <Content />
+    </div>
+  </article>
+  <div class="container" style="padding-bottom: var(--section-y)"><CtaBand /></div>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 760px; font-size: 18px; line-height: 1.75; color: var(--text); }
+  .prose :global(h2) { font-size: 30px; margin: 48px 0 16px; }
+  .prose :global(h3) { font-size: 22px; margin: 32px 0 12px; }
+  .prose :global(p) { margin: 0 0 20px; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 20px; padding-left: 24px; list-style: revert; }
+  .prose :global(a) { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(img) { border-radius: 12px; margin: 24px 0; }
+</style>

@@ -1,0 +1,32 @@
+---
+import Icon from './ui/Icon.astro';
+import type { Service } from '@/data/services';
+
+interface Props {
+  service: Service;
+}
+const { service: s } = Astro.props;
+---
+
+<a class:list={['card', 'reveal', 'svc', { 'svc--featured': s.featured }]} href={`/services/${s.slug}`}>
+  <div class="svc__top">
+    <span class="svc__icon"><Icon name={s.icon} size={22} /></span>
+    <span class="mono svc__num">{s.number}</span>
+  </div>
+  <h3>{s.title}</h3>
+  <p class="body">{s.summary}</p>
+  <p class="mono svc__tags">{s.tags.join(' · ').toUpperCase()}</p>
+</a>
+
+<style>
+  .svc__top { display: flex; justify-content: space-between; align-items: center; }
+  .svc__icon { width: 44px; height: 44px; border-radius: 10px; background: var(--navy); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+  .svc__num { font-size: 12px; color: #8492a6; }
+  .svc h3 { font-size: 23px; }
+  .svc__tags { margin-top: auto; font-size: 12px; color: var(--muted); }
+  .svc--featured { background: var(--navy); border-color: var(--navy); }
+  .svc--featured h3 { color: #fff; }
+  .svc--featured .body { color: var(--on-dark); }
+  .svc--featured .svc__icon { background: var(--accent); color: var(--navy); }
+  .svc--featured .svc__num, .svc--featured .svc__tags { color: var(--on-dark-muted); }
+</style>

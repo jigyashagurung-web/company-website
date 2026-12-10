@@ -1,0 +1,23 @@
+---
+import { site } from '@/config/site';
+
+interface Props {
+  /** "dark" = navy mark on light backgrounds, "light" = white mark on dark backgrounds */
+  variant?: 'dark' | 'light';
+}
+const { variant = 'dark' } = Astro.props;
+const isLight = variant === 'light';
+---
+
+<a href="/" class:list={['logo', { 'logo--light': isLight }]} aria-label={`${site.name} — home`}>
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="8" fill={isLight ? '#ffffff' : 'var(--navy)'}></rect>
+    <path d="M9 23 L15 11 L19 18 L21 15 L25 23 Z" fill="none" stroke={isLight ? 'var(--navy)' : 'var(--accent)'} stroke-width="2" stroke-linejoin="round"></path>
+  </svg>
+  <span>{site.name}</span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--navy); letter-spacing: -0.01em; }
+  .logo--light { color: #fff; }
+</style>

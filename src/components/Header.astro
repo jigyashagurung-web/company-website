@@ -1,0 +1,70 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+import { mainNav, contactHref } from '@/data/navigation';
+---
+
+<header class="header" data-header>
+  <div class="container header__bar">
+    <Logo />
+    <nav class="header__nav" aria-label="Main">
+      <ul>
+        {mainNav.map((item) => <li><a class="header__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <a class="btn btn--primary header__cta" href={contactHref}>Contact us</a>
+    </nav>
+    <button class="header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="icon-open"><Icon name="menu" size={22} /></span>
+      <span class="icon-close"><Icon name="close" size={22} /></span>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="header__mobile" aria-label="Mobile" hidden data-mobile-menu>
+    <ul>
+      {mainNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+    <a class="btn btn--primary" href={contactHref}>Contact us</a>
+  </nav>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .header__bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .header__nav { display: flex; align-items: center; gap: 28px; }
+  .header__nav ul { display: flex; gap: 28px; }
+  .header__link { font-size: 15px; font-weight: 500; color: var(--text); transition: color .2s; }
+  .header__link:hover { color: var(--navy); }
+  .header__cta { min-height: 44px; padding: 10px 20px; font-size: 15px; }
+
+  .header__toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); cursor: pointer; }
+  .header__toggle .icon-close { display: none; }
+  .header__toggle[aria-expanded='true'] .icon-open { display: none; }
+  .header__toggle[aria-expanded='true'] .icon-close { display: block; }
+
+  .header__mobile { border-top: 1px solid var(--line); padding: 8px var(--gutter) 20px; background: #fff; }
+  .header__mobile ul { display: flex; flex-direction: column; }
+  .header__mobile li a { display: block; padding: 14px 0; font-weight: 500; color: var(--navy); border-bottom: 1px solid var(--line); }
+  .header__mobile .btn { width: 100%; margin-top: 16px; }
+
+  @media (max-width: 960px) {
+    .header__nav { display: none; }
+    .header__toggle { display: inline-flex; }
+  }
+  @media (min-width: 961px) {
+    .header__mobile { display: none !important; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', () => setOpen(menu.hidden));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  }
+</script>

@@ -1,0 +1,42 @@
+---
+const reasons = [
+  { title: 'Real industry understanding', text: 'We start with how your operations work, then design software that fits them.' },
+  { title: 'Transparent, milestone-based delivery', text: 'Defined scope, visible progress and working software at every milestone.' },
+  { title: 'Cost-effective, skilled team', text: 'International-standard work from a Nepal-based team, at competitive rates.' },
+  { title: 'End-to-end capability', text: 'Strategy, design, development, deployment and support under one roof.' },
+  { title: 'Built to scale with you', text: 'Modern, maintainable architecture that grows as your business does.' },
+];
+---
+
+<section id="why" class="section section--alt" aria-labelledby="why-title">
+  <div class="container split">
+    <div class="why__head">
+      <span class="eyebrow">05 — Why choose us</span>
+      <h2 id="why-title" class="h2">Partners who understand your business and are always ready to listen.</h2>
+      <p class="lead">
+        We believe great technology starts with understanding people and their businesses. We take the time to listen,
+        understand your challenges, and work alongside you to deliver practical technology solutions that make a
+        difference.
+      </p>
+    </div>
+    <ol class="why__list">
+      {reasons.map((r, i) => (
+        <li class="reveal">
+          <span class="mono why__num">({String(i + 1).padStart(2, '0')})</span>
+          <div>
+            <h3>{r.title}</h3>
+            <p class="body">{r.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .why__head { display: flex; flex-direction: column; gap: 20px; }
+  .why__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line-strong); }
+  .why__list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line-strong); }
+  .why__list h3 { font-size: 21px; margin-bottom: 6px; }
+  .why__num { font-size: 14px; font-weight: 500; color: var(--navy); }
+</style>

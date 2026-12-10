@@ -34,26 +34,8 @@ export const industries: Industry[] = [
     ],
   },
   {
-    slug: 'engineering-and-consulting',
-    number: 'IND/02',
-    title: 'Engineering & Consulting',
-    summary: 'Project, document and resource management tools for engineering and consulting firms.',
-    metaTitle: 'Software for Engineering & Consulting Firms in Nepal',
-    metaDescription:
-      'Software for engineering and consulting firms in Nepal: project management, document control, timesheets and resource planning tailored to consultancy work.',
-    intro:
-      'Consultancies sell expertise and time. We build tools that help engineering and consulting firms manage projects, documents and people more efficiently.',
-    solutions: [
-      'Project and deliverable tracking',
-      'Document control and drawing registers',
-      'Timesheets and resource planning',
-      'Proposal and fee management',
-      'Client reporting dashboards',
-    ],
-  },
-  {
     slug: 'real-estate',
-    number: 'IND/03',
+    number: 'IND/02',
     title: 'Real Estate',
     summary: 'Property listing portals, sales CRM and tenant management software for developers and agencies.',
     metaTitle: 'Real Estate Software Development in Nepal',
@@ -71,7 +53,7 @@ export const industries: Industry[] = [
   },
   {
     slug: 'education',
-    number: 'IND/04',
+    number: 'IND/03',
     title: 'Education',
     summary:
       'Education software: school management systems, learning platforms and student portals for schools, colleges and institutes.',
@@ -90,7 +72,7 @@ export const industries: Industry[] = [
   },
   {
     slug: 'energy-and-hydropower',
-    number: 'IND/05',
+    number: 'IND/04',
     title: 'Energy & Hydropower',
     summary: 'Asset monitoring, reporting and operations software for hydropower and energy projects.',
     metaTitle: 'Software for Hydropower & Energy Projects in Nepal',
@@ -108,7 +90,7 @@ export const industries: Industry[] = [
   },
   {
     slug: 'retail-finance-and-services',
-    number: 'IND/06',
+    number: 'IND/05',
     title: 'Retail, Finance & Services',
     summary: 'ERP, inventory, billing and customer apps for growing businesses across Nepal.',
     metaTitle: 'Business Software for Retail, Finance & Services in Nepal',

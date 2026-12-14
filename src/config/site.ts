@@ -4,14 +4,14 @@
  * everywhere on the website. Values in [square brackets] are placeholders.
  */
 export const site = {
-  name: '[Company Name]',
-  legalName: '[Company Name] Pvt. Ltd.',
-  tagline: 'Software development & IT solutions in Nepal',
+  name: 'int(1)',
+  legalName: 'int(1) Pvt. Ltd.',
+  tagline: 'Software that speaks for itself',
 
   // Default SEO text — used when a page doesn't set its own.
-  defaultTitle: '[Company Name] — Software Development & IT Solutions Company in Nepal',
+  defaultTitle: 'int(1) — Software Development & IT Solutions Company in Nepal',
   defaultDescription:
-    'IT company in Nepal offering custom software development, web and mobile app development, IT outsourcing and SaaS products for construction, engineering, real estate, education and more.',
+    'int(1) is an IT company in Nepal offering custom software development, web and mobile app development, IT outsourcing and SaaS products for construction, real estate, education and more.',
   keywords: [
     'IT company in Nepal',
     'IT solutions Nepal',

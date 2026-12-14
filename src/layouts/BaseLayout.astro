@@ -15,12 +15,14 @@ import Footer from '@/components/Footer.astro';
 import { site } from '@/config/site';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 
-type Props = SEOProps;
-const props = Astro.props;
+interface Props extends SEOProps {
+  minimal?: boolean;
+}
+const { minimal = false, ...seoProps } = Astro.props;
 const base = Astro.site ?? Astro.url;
 
 // Organisation + website data appear on every page; pages add their own on top.
-const schema = [organizationSchema(base), websiteSchema(base), ...(props.schema ?? [])];
+const schema = [organizationSchema(base), websiteSchema(base), ...(seoProps.schema ?? [])];
 ---
 
 <!doctype html>
@@ -33,15 +35,15 @@ const schema = [organizationSchema(base), websiteSchema(base), ...(props.schema 
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/rss.xml" />
-    <SEO {...props} schema={schema} />
+    <SEO {...seoProps} schema={schema} />
   </head>
-  <body>
+  <body class:list={[{ 'body--minimal': minimal }]}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header minimal={minimal} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer minimal={minimal} />
 
     <script>
       // Fade sections in as they scroll into view.

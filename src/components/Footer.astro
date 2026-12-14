@@ -6,6 +6,12 @@ import { site } from '@/config/site';
 import { services } from '@/data/services';
 import { industries } from '@/data/industries';
 
+interface Props {
+  minimal?: boolean;
+}
+
+const { minimal = false } = Astro.props;
+
 const year = new Date().getFullYear();
 const socials = Object.entries(site.social).filter(([, url]) => Boolean(url)) as [IconName, string][];
 
@@ -24,38 +30,50 @@ const columns = [
 ];
 ---
 
-<footer class="footer">
+<footer class:list={['footer', { 'footer--minimal': minimal }]}>
   <div class="container footer__inner">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <Logo variant="light" />
-        <p>Custom software development and IT services from {site.contact.city}, {site.contact.countryName}.</p>
-        <address>
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-          <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
-        </address>
-        {socials.length > 0 && (
-          <ul class="footer__social">
-            {socials.map(([name, url]) => (
-              <li><a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} size={20} /></a></li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <div class="footer__cols">
-        {columns.map((col) => (
-          <div>
-            <h2 class="mono footer__heading">{col.title}</h2>
-            <ul>
-              {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    {!minimal && (
+      <div class="footer__top">
+        <div class="footer__brand">
+          <Logo variant="light" />
+          <p>Custom software development and IT services from {site.contact.city}, {site.contact.countryName}.</p>
+          <address>
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+            <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
+          </address>
+          {socials.length > 0 && (
+            <ul class="footer__social">
+              {socials.map(([name, url]) => (
+                <li><a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} size={20} /></a></li>
+              ))}
             </ul>
-          </div>
-        ))}
+          )}
+        </div>
+        <div class="footer__cols">
+          {columns.map((col) => (
+            <div>
+              <h2 class="mono footer__heading">{col.title}</h2>
+              <ul>
+                {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    )}
     <div class="footer__bottom">
       <span>© {year} {site.legalName}. All rights reserved.</span>
-      <span class="mono">{site.contact.city.toUpperCase()} · {site.contact.countryName.toUpperCase()}</span>
+      {minimal ? (
+        socials.length > 0 && (
+          <ul class="footer__social footer__social--inline">
+            {socials.map(([name, url]) => (
+              <li><a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} size={18} /></a></li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <span class="mono">{site.contact.city.toUpperCase()} · {site.contact.countryName.toUpperCase()}</span>
+      )}
     </div>
   </div>
 </footer>
@@ -69,10 +87,15 @@ const columns = [
   .footer__brand a:hover { color: #fff; }
   .footer__social { display: flex; gap: 12px; }
   .footer__social a { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; }
+  .footer__social--inline a { width: 32px; height: 32px; }
   .footer__cols { display: flex; flex-wrap: wrap; gap: 48px; font-size: 15px; }
   .footer__cols ul { display: flex; flex-direction: column; gap: 12px; }
   .footer__cols a { transition: color .2s; }
   .footer__cols a:hover { color: #fff; }
   .footer__heading { font-size: 12px; font-weight: 700; color: #8a9bb4; margin-bottom: 16px; letter-spacing: .1em; text-transform: uppercase; }
-  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; font-size: 13px; color: #8a9bb4; }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; font-size: 13px; color: #8a9bb4; }
+
+  /* Minimal footer variant */
+  .footer--minimal .footer__inner { padding-block: 24px; gap: 0; }
+  .footer--minimal .footer__bottom { border-top: none; padding-top: 0; }
 </style>

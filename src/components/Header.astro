@@ -2,16 +2,31 @@
 import Logo from './ui/Logo.astro';
 import Icon from './ui/Icon.astro';
 import { mainNav, contactHref } from '@/data/navigation';
+
+interface Props {
+  minimal?: boolean;
+}
+
+const { minimal = false } = Astro.props;
+
+// Minimal nav for landing page: just Services, About, Contact
+const minimalNav = [
+  { label: 'Services', href: '/#services' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
+];
+
+const navItems = minimal ? minimalNav : mainNav;
 ---
 
-<header class="header" data-header>
+<header class:list={['header', { 'header--minimal': minimal }]} data-header>
   <div class="container header__bar">
     <Logo />
     <nav class="header__nav" aria-label="Main">
       <ul>
-        {mainNav.map((item) => <li><a class="header__link" href={item.href}>{item.label}</a></li>)}
+        {navItems.map((item) => <li><a class="header__link" href={item.href}>{item.label}</a></li>)}
       </ul>
-      <a class="btn btn--primary header__cta" href={contactHref}>Contact us</a>
+      {!minimal && <a class="btn btn--primary header__cta" href={contactHref}>Contact us</a>}
     </nav>
     <button class="header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
       <span class="icon-open"><Icon name="menu" size={22} /></span>
@@ -20,9 +35,9 @@ import { mainNav, contactHref } from '@/data/navigation';
   </div>
   <nav id="mobile-menu" class="header__mobile" aria-label="Mobile" hidden data-mobile-menu>
     <ul>
-      {mainNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
     </ul>
-    <a class="btn btn--primary" href={contactHref}>Contact us</a>
+    {!minimal && <a class="btn btn--primary" href={contactHref}>Contact us</a>}
   </nav>
 </header>
 

@@ -1,23 +1,694 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero from '@/components/sections/Hero.astro';
-import Industries from '@/components/sections/Industries.astro';
-import About from '@/components/sections/About.astro';
-import Services from '@/components/sections/Services.astro';
-import CipSection from '@/components/sections/CipSection.astro';
-import MissionVision from '@/components/sections/MissionVision.astro';
-import WhyUs from '@/components/sections/WhyUs.astro';
-import Contact from '@/components/sections/Contact.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { services } from '@/data/services';
+import { industries } from '@/data/industries';
 ---
 
-<!-- Home page: title and description come from src/config/site.ts -->
-<BaseLayout>
-  <Hero />
-  <Industries />
-  <About />
-  <Services />
-  <CipSection />
-  <MissionVision />
-  <WhyUs />
-  <Contact />
+<BaseLayout minimal>
+  <!-- Hero Section -->
+  <section class="landing" aria-labelledby="landing-title">
+    <div class="landing__hero">
+      <h1 id="landing-title" class="landing__title">
+        Software that speaks for itself.
+      </h1>
+
+      <div class="landing__code" aria-label="Animated code demonstration">
+        <pre class="code-block mono"><code id="typewriter"></code><span class="cursor"></span></pre>
+      </div>
+
+      <a class="btn btn--primary landing__cta" href="/#contact">
+        Start a Project <Icon name="arrow" size={16} />
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section section--alt">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__content">
+          <span class="eyebrow">About Us</span>
+          <h2 class="h2">We build software that works.</h2>
+          <p class="lead">
+            {site.name} is a software development company based in {site.contact.city}, {site.contact.countryName}.
+            We partner with businesses to design, build and maintain custom software that solves real problems.
+          </p>
+          <p class="body">
+            From internal tools and business systems to customer-facing apps and SaaS platforms — we handle the full
+            development lifecycle so you can focus on running your business.
+          </p>
+        </div>
+        <div class="about__stats">
+          <div class="stat">
+            <span class="stat__number mono">50+</span>
+            <span class="stat__label">Projects Delivered</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number mono">{new Date().getFullYear() - site.foundingYear}+</span>
+            <span class="stat__label">Years Experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number mono">5</span>
+            <span class="stat__label">Industries Served</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="h2">Services</h2>
+        <p class="lead">End-to-end software development and IT services for growing businesses.</p>
+      </div>
+      <div class="services__grid">
+        {services.map((service) => (
+          <div class="service-card card">
+            <span class="mono service-card__number">{service.number}</span>
+            <div class="service-card__icon">
+              <Icon name={service.icon} size={28} />
+            </div>
+            <h3>{service.title}</h3>
+            <p class="body">{service.summary}</p>
+            <div class="service-card__tags">
+              {service.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Section -->
+  <section id="industries" class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Who We Serve</span>
+        <h2 class="h2">Industries</h2>
+        <p class="lead">Domain expertise in sectors where software makes a measurable difference.</p>
+      </div>
+      <div class="industries__grid">
+        {industries.map((industry) => (
+          <div class="industry-card">
+            <span class="mono industry-card__number">{industry.number}</span>
+            <h3>{industry.title}</h3>
+            <p class="body">{industry.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section id="mission" class="section section--dark">
+    <div class="container">
+      <div class="mission__content">
+        <span class="eyebrow eyebrow--light">Our Mission</span>
+        <h2 class="h2 mission__title">Build software that businesses actually use.</h2>
+        <p class="mission__text">
+          Too much software ends up unused — over-engineered, over-budget, or simply not what was needed.
+          We take a different approach: understand the problem first, build only what's necessary,
+          and iterate based on real feedback. The result is software that fits how your team actually works.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section id="why" class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Why {site.name}</span>
+        <h2 class="h2">What sets us apart</h2>
+      </div>
+      <div class="why__grid">
+        <div class="why-card">
+          <div class="why-card__icon">
+            <Icon name="code" size={24} />
+          </div>
+          <h3>Technical depth</h3>
+          <p class="body">Our team has deep experience across web, mobile, cloud and enterprise systems. We choose the right tools for each project.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">
+            <Icon name="team" size={24} />
+          </div>
+          <h3>Direct communication</h3>
+          <p class="body">You work directly with the people building your software. No account managers, no game of telephone.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">
+            <Icon name="devices" size={24} />
+          </div>
+          <h3>End-to-end delivery</h3>
+          <p class="body">From requirements to deployment and beyond — one team handles design, development, testing and maintenance.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">
+            <Icon name="cloud" size={24} />
+          </div>
+          <h3>Long-term support</h3>
+          <p class="body">We build software to last and stay around to maintain it. Your system won't become an orphan after launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section--alt">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__info">
+          <span class="eyebrow">Get in Touch</span>
+          <h2 class="h2">Let's talk about your project.</h2>
+          <p class="lead">
+            Whether you have a clear spec or just an idea, we're happy to discuss how we can help.
+          </p>
+          <div class="contact__details">
+            <a href={`mailto:${site.contact.email}`} class="contact__link">
+              <Icon name="mail" size={20} />
+              {site.contact.email}
+            </a>
+            <a href={`tel:${site.contact.phoneHref}`} class="contact__link">
+              <Icon name="phone" size={20} />
+              {site.contact.phone}
+            </a>
+            <span class="contact__link">
+              <Icon name="pin" size={20} />
+              {site.contact.city}, {site.contact.countryName}
+            </span>
+          </div>
+        </div>
+        <form class="contact__form" action={site.contactForm.endpoint || `mailto:${site.contact.email}`} method={site.contactForm.endpoint ? 'POST' : 'GET'}>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">
+            Send Message <Icon name="arrow" size={16} />
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Full viewport landing layout */
+  .landing {
+    min-height: 100dvh;
+    min-height: 100vh; /* fallback */
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 8vw, 6rem);
+  }
+
+  .landing__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(2rem, 5vw, 3rem);
+    max-width: min(720px, 60vw);
+    width: 100%;
+  }
+
+  .landing__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+
+  /* Code block */
+  .landing__code {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .code-block {
+    background: var(--navy-deep);
+    border-radius: 12px;
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
+    line-height: 1.8;
+    color: var(--on-dark);
+    text-align: left;
+    box-shadow: 0 24px 48px -24px rgba(10, 26, 51, 0.5);
+    min-height: 160px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .code-block code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Syntax highlighting */
+  .code-block :global(.k) { color: #7c9cff; } /* keywords */
+  .code-block :global(.f) { color: var(--accent); } /* functions */
+  .code-block :global(.s) { color: #fce3ba; } /* strings */
+  .code-block :global(.n) { color: #7ee787; } /* numbers */
+  .code-block :global(.c) { color: #6f84a3; } /* comments */
+  .code-block :global(.b) { color: #7ee787; } /* booleans */
+
+  /* Blinking cursor */
+  .cursor::after {
+    content: '│';
+    color: var(--accent);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor::after { animation: none; }
+  }
+
+  /* CTA button */
+  .landing__cta {
+    min-height: 52px;
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .landing__hero {
+      max-width: 100%;
+    }
+
+    .landing__code {
+      max-width: 100%;
+    }
+  }
+
+  /* ==========================================================================
+     Section Styles
+     ========================================================================== */
+
+  .section__header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section__header .eyebrow {
+    justify-content: center;
+  }
+
+  /* About Section */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 32px 16px;
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .stat__number {
+    display: block;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .stat__label {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about__stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .about__stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Services Section */
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    position: relative;
+  }
+
+  .service-card__number {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .service-card__icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-alt);
+    border-radius: 12px;
+    color: var(--navy);
+  }
+
+  .service-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--bg-alt);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  /* Industries Section */
+  .industries__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .industry-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .industry-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--navy);
+    box-shadow: 0 20px 40px -28px rgba(10, 26, 51, 0.45);
+  }
+
+  .industry-card__number {
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .industry-card h3 {
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  /* Mission Section */
+  .mission__content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .mission__content .eyebrow {
+    justify-content: center;
+  }
+
+  .mission__title {
+    color: #fff;
+    font-size: clamp(28px, 4vw, 42px);
+  }
+
+  .mission__text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--on-dark);
+  }
+
+  /* Why Us Section */
+  .why__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+  }
+
+  .why-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .why-card__icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    border-radius: 12px;
+    color: var(--navy);
+  }
+
+  .why-card h3 {
+    font-size: 20px;
+    color: var(--navy);
+  }
+
+  /* Contact Section */
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact__details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .contact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 16px;
+    transition: color 0.2s;
+  }
+
+  .contact__link:hover {
+    color: var(--navy);
+  }
+
+  .contact__form {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(10, 26, 51, 0.1);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  @media (max-width: 900px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>
+
+<script>
+  // Code snippets with plain text for typing and highlighted HTML for display
+  interface Snippet {
+    lines: string[];
+    highlighted: string;
+  }
+
+  const snippets: Snippet[] = [
+    {
+      lines: [
+        'const success = int(1);',
+        'await deploy(success);',
+        '',
+        '// your project, shipped'
+      ],
+      highlighted: `<span class="k">const</span> success = <span class="f">int</span>(<span class="n">1</span>);
+<span class="k">await</span> <span class="f">deploy</span>(success);
+
+<span class="c">// your project, shipped</span>`
+    },
+    {
+      lines: [
+        'const app = await build({',
+        '  client: "you",',
+        '  quality: "production"',
+        '});'
+      ],
+      highlighted: `<span class="k">const</span> app = <span class="k">await</span> <span class="f">build</span>({
+  client: <span class="s">"you"</span>,
+  quality: <span class="s">"production"</span>
+});`
+    },
+    {
+      lines: [
+        'export default {',
+        '  plan: "carefully",',
+        '  ship: "reliably",',
+        '  support: "always"',
+        '};'
+      ],
+      highlighted: `<span class="k">export default</span> {
+  plan: <span class="s">"carefully"</span>,
+  ship: <span class="s">"reliably"</span>,
+  support: <span class="s">"always"</span>
+};`
+    }
+  ];
+
+  const codeEl = document.getElementById('typewriter');
+  if (!codeEl) throw new Error('Typewriter element not found');
+
+  // Check for reduced motion preference
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion) {
+    // Show first snippet immediately without animation
+    codeEl.innerHTML = snippets[0].highlighted;
+  } else {
+    // Typewriter animation
+    let snippetIndex = 0;
+    let charIndex = 0;
+    let currentText = '';
+    let isTyping = true;
+
+    function getCurrentSnippetText(): string {
+      return snippets[snippetIndex].lines.join('\n');
+    }
+
+    function type() {
+      const fullText = getCurrentSnippetText();
+
+      if (charIndex < fullText.length) {
+        currentText += fullText[charIndex];
+        codeEl.textContent = currentText;
+        charIndex++;
+        setTimeout(type, 45); // typing speed
+      } else {
+        // Typing complete - swap to highlighted version
+        codeEl.innerHTML = snippets[snippetIndex].highlighted;
+        isTyping = false;
+
+        // Pause then move to next snippet
+        setTimeout(() => {
+          snippetIndex = (snippetIndex + 1) % snippets.length;
+          charIndex = 0;
+          currentText = '';
+          codeEl.textContent = '';
+          isTyping = true;
+          type();
+        }, 3000); // pause between snippets
+      }
+    }
+
+    // Start typing
+    type();
+  }
+</script>

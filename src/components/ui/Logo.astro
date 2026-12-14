@@ -10,14 +10,77 @@ const isLight = variant === 'light';
 ---
 
 <a href="/" class:list={['logo', { 'logo--light': isLight }]} aria-label={`${site.name} — home`}>
-  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-    <rect width="34" height="34" rx="8" fill={isLight ? '#ffffff' : 'var(--navy)'}></rect>
-    <path d="M9 23 L15 11 L19 18 L21 15 L25 23 Z" fill="none" stroke={isLight ? 'var(--navy)' : 'var(--accent)'} stroke-width="2" stroke-linejoin="round"></path>
-  </svg>
-  <span>{site.name}</span>
+  <span class="logo__text">
+    <span class="logo__int">int</span><span class="logo__paren">(</span><span class="logo__one">1</span><span class="logo__paren">)</span>
+  </span>
 </a>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--navy); letter-spacing: -0.01em; }
-  .logo--light { color: #fff; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .logo__text {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .logo__int {
+    color: var(--navy);
+  }
+
+  .logo__paren {
+    color: var(--navy);
+    font-weight: 400;
+    opacity: 0.5;
+    font-style: normal;
+  }
+
+  .logo__one {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    font-style: normal;
+    border-radius: 6px;
+    margin: 0 1px;
+    position: relative;
+    top: -1px;
+  }
+
+  /* Light variant for dark backgrounds */
+  .logo--light .logo__int {
+    color: #fff;
+  }
+
+  .logo--light .logo__paren {
+    color: #fff;
+    opacity: 0.6;
+  }
+
+  .logo--light .logo__one {
+    background: var(--accent);
+    color: var(--navy);
+  }
+
+  /* Hover effect */
+  .logo:hover .logo__one {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+  }
+
+  .logo__one {
+    transition: transform 0.2s ease;
+  }
 </style>

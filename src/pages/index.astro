@@ -27,33 +27,12 @@ import { industries } from '@/data/industries';
   <!-- About Section -->
   <section id="about" class="section section--alt">
     <div class="container">
-      <div class="about__grid">
-        <div class="about__content">
-          <span class="eyebrow">About Us</span>
-          <h2 class="h2">We build software that works.</h2>
-          <p class="lead">
-            {site.name} is a software development company based in {site.contact.city}, {site.contact.countryName}.
-            We partner with businesses to design, build and maintain custom software that solves real problems.
-          </p>
-          <p class="body">
-            From internal tools and business systems to customer-facing apps and SaaS platforms — we handle the full
-            development lifecycle so you can focus on running your business.
-          </p>
-        </div>
-        <div class="about__stats">
-          <div class="stat">
-            <span class="stat__number mono">50+</span>
-            <span class="stat__label">Projects Delivered</span>
-          </div>
-          <div class="stat">
-            <span class="stat__number mono">{new Date().getFullYear() - site.foundingYear}+</span>
-            <span class="stat__label">Years Experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat__number mono">5</span>
-            <span class="stat__label">Industries Served</span>
-          </div>
-        </div>
+      <div class="about__content about__content--centered">
+        <span class="eyebrow">About Us</span>
+        <h2 class="h2">We engineer software that businesses run on.</h2>
+        <p class="lead">
+          Custom software development, web and mobile apps and IT outsourcing for businesses in Nepal and worldwide — engineered by a team that plans carefully, ships reliably and stays accountable after launch.
+        </p>
       </div>
     </div>
   </section>
@@ -119,41 +98,39 @@ import { industries } from '@/data/industries';
     </div>
   </section>
 
-  <!-- Why Us Section -->
+  <!-- Why Choose Us Section -->
   <section id="why" class="section">
     <div class="container">
       <div class="section__header">
-        <span class="eyebrow">Why {site.name}</span>
-        <h2 class="h2">What sets us apart</h2>
+        <span class="eyebrow">Why Choose Us</span>
+        <h2 class="h2">Partners who understand your business and are always ready to listen.</h2>
+        <p class="lead">We believe great technology starts with understanding people and their businesses. We take the time to listen, understand your challenges, and work alongside you to deliver practical technology solutions that make a difference.</p>
       </div>
       <div class="why__grid">
         <div class="why-card">
-          <div class="why-card__icon">
-            <Icon name="code" size={24} />
-          </div>
-          <h3>Technical depth</h3>
-          <p class="body">Our team has deep experience across web, mobile, cloud and enterprise systems. We choose the right tools for each project.</p>
+          <span class="why-card__number mono">01</span>
+          <h3>Real industry understanding</h3>
+          <p class="body">We start with how your operations work, then design software that fits them.</p>
         </div>
         <div class="why-card">
-          <div class="why-card__icon">
-            <Icon name="team" size={24} />
-          </div>
-          <h3>Direct communication</h3>
-          <p class="body">You work directly with the people building your software. No account managers, no game of telephone.</p>
+          <span class="why-card__number mono">02</span>
+          <h3>Transparent, milestone-based delivery</h3>
+          <p class="body">Defined scope, visible progress and working software at every milestone.</p>
         </div>
         <div class="why-card">
-          <div class="why-card__icon">
-            <Icon name="devices" size={24} />
-          </div>
-          <h3>End-to-end delivery</h3>
-          <p class="body">From requirements to deployment and beyond — one team handles design, development, testing and maintenance.</p>
+          <span class="why-card__number mono">03</span>
+          <h3>Cost-effective, skilled team</h3>
+          <p class="body">International-standard work from a Nepal-based team, at competitive rates.</p>
         </div>
         <div class="why-card">
-          <div class="why-card__icon">
-            <Icon name="cloud" size={24} />
-          </div>
-          <h3>Long-term support</h3>
-          <p class="body">We build software to last and stay around to maintain it. Your system won't become an orphan after launch.</p>
+          <span class="why-card__number mono">04</span>
+          <h3>End-to-end capability</h3>
+          <p class="body">Strategy, design, development, deployment and support under one roof.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card__number mono">05</span>
+          <h3>Built to scale with you</h3>
+          <p class="body">Modern, maintainable architecture that grows as your business does.</p>
         </div>
       </div>
     </div>
@@ -305,7 +282,7 @@ import { industries } from '@/data/industries';
 
   .section__header {
     text-align: center;
-    max-width: 640px;
+    max-width: 800px;
     margin: 0 auto 48px;
     display: flex;
     flex-direction: column;
@@ -317,63 +294,20 @@ import { industries } from '@/data/industries';
   }
 
   /* About Section */
-  .about__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-    align-items: center;
-  }
-
   .about__content {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
 
-  .about__stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .stat {
+  .about__content--centered {
     text-align: center;
-    padding: 32px 16px;
-    background: #fff;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+    max-width: 800px;
+    margin: 0 auto;
   }
 
-  .stat__number {
-    display: block;
-    font-size: 48px;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1;
-  }
-
-  .stat__label {
-    display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--text);
-  }
-
-  @media (max-width: 900px) {
-    .about__grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-
-    .about__stats {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  @media (max-width: 540px) {
-    .about__stats {
-      grid-template-columns: 1fr;
-    }
+  .about__content--centered .eyebrow {
+    justify-content: center;
   }
 
   /* Services Section */
@@ -484,30 +418,36 @@ import { industries } from '@/data/industries';
   /* Why Us Section */
   .why__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 32px;
   }
 
   .why-card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+    padding: 24px;
+    background: var(--bg-alt);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .why-card__icon {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent);
-    border-radius: 12px;
-    color: var(--navy);
+  .why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -16px rgba(10, 26, 51, 0.2);
+  }
+
+  .why-card__number {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
   }
 
   .why-card h3 {
-    font-size: 20px;
+    font-size: 18px;
     color: var(--navy);
+    line-height: 1.3;
   }
 
   /* Contact Section */

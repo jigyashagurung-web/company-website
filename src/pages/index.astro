@@ -643,7 +643,7 @@ import { industries } from '@/data/industries';
     }
   ];
 
-  const codeEl = document.getElementById('typewriter');
+  const codeEl = document.getElementById('typewriter') as HTMLElement | null;
   if (!codeEl) throw new Error('Typewriter element not found');
 
   // Check for reduced motion preference
@@ -657,7 +657,6 @@ import { industries } from '@/data/industries';
     let snippetIndex = 0;
     let charIndex = 0;
     let currentText = '';
-    let isTyping = true;
 
     function getCurrentSnippetText(): string {
       return snippets[snippetIndex].lines.join('\n');
@@ -668,21 +667,19 @@ import { industries } from '@/data/industries';
 
       if (charIndex < fullText.length) {
         currentText += fullText[charIndex];
-        codeEl.textContent = currentText;
+        codeEl!.textContent = currentText;
         charIndex++;
         setTimeout(type, 45); // typing speed
       } else {
         // Typing complete - swap to highlighted version
-        codeEl.innerHTML = snippets[snippetIndex].highlighted;
-        isTyping = false;
+        codeEl!.innerHTML = snippets[snippetIndex].highlighted;
 
         // Pause then move to next snippet
         setTimeout(() => {
           snippetIndex = (snippetIndex + 1) % snippets.length;
           charIndex = 0;
           currentText = '';
-          codeEl.textContent = '';
-          isTyping = true;
+          codeEl!.textContent = '';
           type();
         }, 3000); // pause between snippets
       }
